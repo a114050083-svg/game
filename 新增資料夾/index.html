@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>紅白機猜拳遊戲</title>
+    <style>
+        /* 紅白機復古配色與字體 */
+        :root {
+            --nes-red: #d32f2f;
+            --nes-white: #f4f4f4;
+            --nes-black: #212529;
+            --nes-blue: #0058e4;
+            --nes-yellow: #f8d800;
+        }
+
+        body {
+            background-color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        /* 直式遊戲畫面 */
+        #game-screen {
+            width: 320px;
+            height: 568px;
+            background-color: var(--nes-blue);
+            border: 10px solid var(--nes-white);
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            box-sizing: border-box;
+            color: white;
+            text-shadow: 2px 2px 0px #000;
+        }
+
+        /* 上方 AI 區 */
+        .area-ai {
+            flex: 1;
+            border: 4px solid var(--nes-white);
+            background-color: rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        /* 中間勝負顯示區 */
+        #status-bar {
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--nes-yellow);
+            text-align: center;
+        }
+
+        /* 下方玩家區 */
+        .area-player {
+            flex: 1.5;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .emoji-display {
+            font-size: 60px;
+            margin: 10px 0;
+        }
+
+        /* 玩家按鈕佈局 */
+        .button-group {
+            width: 100%;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            margin: 5px 0;
+            font-size: 18px;
+            font-family: inherit;
+            cursor: pointer;
+            background-color: var(--nes-red);
+            color: white;
+            border: 4px solid var(--nes-white);
+            box-shadow: 4px 4px 0px #000;
+            outline: none;
+        }
+
+        .btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px #000;
+        }
+
+        .label {
+            font-size: 12px;
+            letter-spacing: 2px;
+            background: var(--nes-white);
+            color: var(--nes-black);
+            padding: 2px 8px;
+            text-shadow: none;
+        }
+    </style>
+</head>
+<body>
+
+<div id="game-screen">
+    <div class="area-ai">
+        <div class="label">COMPUTER</div>
+        <div id="ai-hand" class="emoji-display">❓</div>
+    </div>
+
+    <div id="status-bar">請出拳！</div>
+
+    <div class="area-player">
+        <div id="player-hand" class="emoji-display">🕹️</div>
+        <div class="label">PLAYER</div>
+        
+        <div class="button-group">
+            <button class="btn" onclick="play('石頭')">石頭</button>
+            <button class="btn" onclick="play('剪刀')">剪刀</button>
+            <button class="btn" onclick="play('布')">布</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function play(playerChoice) {
+        const choices = ['石頭', '剪刀', '布'];
+        const emojis = { '石頭': '✊', '剪刀': '✌️', '布': '✋' };
+        
+        // 1. AI 隨機出拳
+        const aiChoice = choices[Math.floor(Math.random() * 3)];
+        
+        // 2. 更新畫面顯示
+        document.getElementById('player-hand').innerText = emojis[playerChoice];
+        document.getElementById('ai-hand').innerText = emojis[aiChoice];
+        
+        const statusElement = document.getElementById('status-bar');
+
+        // 3. 遊戲規則判斷
+        if (playerChoice === aiChoice) {
+            statusElement.innerText = "平手";
+            statusElement.style.color = "var(--nes-yellow)";
+        } 
+        else if (
+            (playerChoice === "剪刀" && aiChoice === "布") ||
+            (playerChoice === "布" && aiChoice === "石頭") ||
+            (playerChoice === "石頭" && aiChoice === "剪刀")
+        ) {
+            statusElement.innerText = "你贏了";
+            statusElement.style.color = "#4af626"; // 贏了用綠色
+        } 
+        else {
+            statusElement.innerText = "你輸了";
+            statusElement.style.color = "#ff4d4d"; // 輸了用紅色
+        }
+    }
+</script>
+
+</body>
+</html>
